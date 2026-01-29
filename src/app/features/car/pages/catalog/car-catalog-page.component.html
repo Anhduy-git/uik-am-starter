@@ -1,0 +1,28 @@
+<app-page-layout>
+  <mat-toolbar class="mt-3">
+
+    <div class="d-flex align-items-center gap-3">
+      <mat-form-field>
+        <mat-icon>filter_list</mat-icon>
+        <input matInput placeholder="Filter" />
+      </mat-form-field>
+
+    </div>
+
+    <span class="flex-grow-1"></span>
+
+    <div class="d-flex align-items-center gap-3">
+      <span>{{ cars().length }} products</span>
+
+      <button matIconButton>
+        <mat-icon>grid_view</mat-icon>
+      </button>
+
+      <button matIconButton>
+        <mat-icon>view_list</mat-icon>
+      </button>
+    </div>
+
+  </mat-toolbar>
+  <app-car-list [cars]="cars()"></app-car-list>
+</app-page-layout>

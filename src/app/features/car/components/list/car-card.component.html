@@ -1,0 +1,44 @@
+<mat-card>
+  <img mat-card-image class="car-image" src="https://global.toyota/pages/models/images/20191018/thumbnail/corolla_w610_01.jpg" alt="Photo of a Shiba Inu">
+  <mat-card-content>
+    <mat-card-title>{{ car.brand }}</mat-card-title>
+    <mat-card-subtitle>{{ car.engineType }}</mat-card-subtitle>
+    <mat-chip-set>
+      <mat-chip>Seats: {{ car.numberOfSeats }}</mat-chip>
+    </mat-chip-set>
+    <mat-chip-set>
+      <mat-chip>Prod date: {{ car.productionDate | date }}</mat-chip>
+    </mat-chip-set>
+  </mat-card-content>
+  <mat-card-actions class="d-flex align-items-center px-2 pb-2">
+    <button mat-button color="primary">
+      <mat-icon>add_shopping_cart</mat-icon>
+      Add to cart
+    </button>
+
+    <span class="flex-grow-1"></span>
+
+    <button mat-icon-button>
+      <mat-icon>star_outline</mat-icon>
+    </button>
+
+    <button mat-icon-button>
+      <mat-icon>info</mat-icon>
+    </button>
+
+    <button mat-icon-button [matMenuTriggerFor]="menu">
+      <mat-icon>more_vert</mat-icon>
+    </button>
+  </mat-card-actions>
+</mat-card>
+
+<mat-menu #menu="matMenu">
+  <button mat-menu-item>
+    <mat-icon>visibility</mat-icon>
+    View details
+  </button>
+  <button mat-menu-item>
+    <mat-icon>check_circle</mat-icon>
+    Select
+  </button>
+</mat-menu>

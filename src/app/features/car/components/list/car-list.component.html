@@ -1,0 +1,16 @@
+<div class="p-4">
+  @if (cars.length === 0) {
+    <mat-card>
+      <mat-card-content>No cars</mat-card-content>
+    </mat-card>
+  }
+  @else {
+    <mat-grid-list cols="4" rowHeight="3:4" gutterSize="20px">
+      @for (car of cars; track car.id) {
+        <mat-grid-tile>
+          <app-car-card [car]="car"></app-car-card>
+        </mat-grid-tile>
+      }
+    </mat-grid-list>
+  }
+</div>
