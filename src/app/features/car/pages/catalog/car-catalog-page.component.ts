@@ -11,6 +11,7 @@ import {CarListComponent} from '../../components/list/car-list.component';
 import {MatIcon} from '@angular/material/icon';
 import {MatFormField, MatInput} from '@angular/material/input';
 import {MatToolbar} from '@angular/material/toolbar';
+import {MatPaginator, PageEvent} from '@angular/material/paginator';
 
 
 @Component({
@@ -26,6 +27,7 @@ import {MatToolbar} from '@angular/material/toolbar';
     MatFormField,
     MatInput,
     MatToolbar,
+    MatPaginator,
   ],
   templateUrl: './car-catalog-page.component.html',
   // styles are defined in src/theme/components/app/_catalog.scss
@@ -36,6 +38,9 @@ export class CarCatalogPageComponent implements OnInit {
   private readonly carsService = inject(CarService);
   readonly cars = signal<Car[]>([]);
   readonly loading = signal(true);
+  readonly total = signal(100);
+  readonly pageSize = signal(10);
+  readonly pageIndex = signal(0);
 
   ngOnInit(): void {
     this.loadCars();
@@ -56,5 +61,10 @@ export class CarCatalogPageComponent implements OnInit {
           this.loading.set(false);
         })
       ).subscribe();
+  }
+
+  handlePageEvent(event: PageEvent) {
+    this.pageIndex.set(event.pageIndex);
+    this.pageSize.set(event.pageSize);
   }
 }

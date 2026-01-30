@@ -25,4 +25,11 @@
 
   </mat-toolbar>
   <app-car-list [cars]="cars()"></app-car-list>
+  <mat-paginator
+    [length]="total()"
+    [pageSize]="pageSize()"
+    [pageIndex]="pageIndex()"
+    [pageSizeOptions]="[10, 20, 50]"
+    (page)="handlePageEvent($event)">
+  </mat-paginator>
 </app-page-layout>
