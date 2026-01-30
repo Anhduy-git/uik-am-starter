@@ -1,4 +1,4 @@
-import {Component, HostBinding, Input} from '@angular/core';
+import {Component, EventEmitter, HostBinding, Input, Output} from '@angular/core';
 import {CommonModule, formatDate} from '@angular/common';
 import {MatCardModule} from '@angular/material/card';
 import {Car} from '../../shared/car';
@@ -16,4 +16,10 @@ import {MatMenu, MatMenuItem, MatMenuTrigger} from '@angular/material/menu';
 export class CarCardComponent {
   @HostBinding('class') class = 'app-car-card';
   @Input() car!: Car;
+
+  @Output() infoClick = new EventEmitter<Car>();
+
+  onInfo(): void {
+    this.infoClick.emit(this.car);
+  }
 }

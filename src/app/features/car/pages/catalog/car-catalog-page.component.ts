@@ -12,6 +12,8 @@ import {MatIcon} from '@angular/material/icon';
 import {MatFormField, MatInput} from '@angular/material/input';
 import {MatToolbar} from '@angular/material/toolbar';
 import {MatPaginator, PageEvent} from '@angular/material/paginator';
+import {CarInfoDialogComponent} from '../../components/info/car-info-dialog.component';
+import {MatDialog} from '@angular/material/dialog';
 
 
 @Component({
@@ -36,6 +38,8 @@ export class CarCatalogPageComponent implements OnInit {
   @HostBinding('class') class = 'app-car-catalog';
 
   private readonly carsService = inject(CarService);
+  private readonly dialog = inject(MatDialog);
+
   readonly cars = signal<Car[]>([]);
   readonly loading = signal(true);
   readonly total = signal(100);
@@ -66,5 +70,13 @@ export class CarCatalogPageComponent implements OnInit {
   handlePageEvent(event: PageEvent) {
     this.pageIndex.set(event.pageIndex);
     this.pageSize.set(event.pageSize);
+  }
+
+  openCarInfo(car: Car): void {
+    this.dialog.open(CarInfoDialogComponent, {
+      data: car,
+      width: '900px',
+      maxWidth: '95vw',
+    });
   }
 }

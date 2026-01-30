@@ -24,7 +24,7 @@
     </div>
 
   </mat-toolbar>
-  <app-car-list [cars]="cars()"></app-car-list>
+  <app-car-list [cars]="cars()" (info)="openCarInfo($event)"></app-car-list>
   <mat-paginator
     [length]="total()"
     [pageSize]="pageSize()"

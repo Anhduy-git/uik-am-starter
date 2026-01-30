@@ -1,0 +1,64 @@
+
+<div class="d-flex align-items-start">
+  <h2 mat-dialog-title>
+    {{ car.brand }}
+  </h2>
+
+  <span class="flex-grow-1"></span>
+
+  <button mat-icon-button mat-dialog-close aria-label="Close">
+    <mat-icon>close</mat-icon>
+  </button>
+</div>
+
+<mat-dialog-content class="mat-typography">
+  <div class="d-flex gap-4">
+
+    <div class="flex-shrink-0" style="width: 380px;">
+      <img
+        class="w-100"
+        src="https://global.toyota/pages/models/images/20191018/thumbnail/corolla_w610_01.jpg"
+        alt="Car"
+      />
+    </div>
+
+    <div class="flex-grow-1">
+      <div class="d-flex gap-2 mt-1">
+        <mat-chip-set>
+          <mat-chip>{{ car.engineType }}</mat-chip>
+          <mat-chip>Seats: {{ car.numberOfSeats }}</mat-chip>
+        </mat-chip-set>
+      </div>
+
+      <p class="mt-3 text-muted">
+        This vehicle is designed for professional and industrial use, offering reliable performance,
+        optimized fuel consumption, and high durability in demanding environments. It is suitable
+        for transport operations, on-site work, and long-term daily usage.
+      </p>
+
+      <mat-divider class="my-3"></mat-divider>
+
+      <div class="fw-semibold">
+        Production date : {{ car.productionDate | date }}
+      </div>
+    </div>
+
+  </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end" class="gap-3">
+
+  <mat-form-field style="width: 150px;">
+    <mat-label>Quantity</mat-label>
+    <mat-select [(value)]="quantity">
+      @for (q of quantities; track q) {
+        <mat-option [value]="q">{{ q }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <button mat-raised-button color="primary" [mat-dialog-close]="{ action: 'add-to-cart', carId: car.id }">
+    <mat-icon>add_shopping_cart</mat-icon>
+    Add to cart
+  </button>
+</mat-dialog-actions>
