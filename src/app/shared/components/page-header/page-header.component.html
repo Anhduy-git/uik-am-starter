@@ -22,7 +22,12 @@
       <mat-icon>star_border</mat-icon>
     </button>
 
-    <button mat-icon-button aria-label="Cart" [routerLink]="['/basket']">
+    <button mat-icon-button
+            aria-label="Cart"
+            [routerLink]="['/basket']"
+            matBadge="{{basketCount()}}"
+            [matBadgeHidden]="basketCount() === 0"
+    >
       <mat-icon>shopping_cart</mat-icon>
     </button>
 

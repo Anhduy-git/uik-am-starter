@@ -1,4 +1,4 @@
-import { Injectable, signal } from '@angular/core';
+import {computed, Injectable, signal} from '@angular/core';
 import { Car } from '../../car/shared/car';
 
 export interface BasketItem {
@@ -11,6 +11,11 @@ export class BasketService {
   private readonly _items = signal<BasketItem[]>([]);
 
   readonly items = this._items.asReadonly();
+
+  readonly basketCount = computed(() => this.items().reduce(
+    (sum, basketItem) =>
+    sum + basketItem.quantity, 0
+  ));
 
   add(car: Car, quantity = 1): void {
     const items = [...this._items()];

@@ -7,6 +7,7 @@ import {MatToolbar} from '@angular/material/toolbar';
 import {MatButton, MatIconButton} from '@angular/material/button';
 import {toSignal} from '@angular/core/rxjs-interop';
 import {RouterLink} from '@angular/router';
+import {BasketService} from '../../../features/basket/shared/basket.service';
 
 @Component({
   selector: 'app-page-header',
@@ -27,8 +28,11 @@ export class PageHeaderComponent {
 
   private readonly layoutBreakpointObserverService = inject(UikLayoutBreakpointObserverService);
   private readonly sidenavService = inject(UikSidenavService);
+  private readonly basketService = inject(BasketService);
 
   layoutMatchesSmallViewport = toSignal(this.layoutBreakpointObserverService.matchesSmallViewport$);
+
+  basketCount = this.basketService.basketCount;
 
   toggleSidenav() {
     this.sidenavService.toggleSidenav();
