@@ -57,7 +57,7 @@
     </mat-select>
   </mat-form-field>
 
-  <button mat-raised-button color="primary" [mat-dialog-close]="{ action: 'add-to-cart', carId: car.id }">
+  <button mat-raised-button color="primary" (click)="addToCart()">
     <mat-icon>add_shopping_cart</mat-icon>
     Add to cart
   </button>

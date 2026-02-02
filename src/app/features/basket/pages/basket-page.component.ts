@@ -5,13 +5,15 @@ import {MatIcon} from '@angular/material/icon';
 import {MatCard} from '@angular/material/card';
 import {CurrencyPipe} from '@angular/common';
 import {BasketItemComponent} from '../components/basket-item.component';
+import {RouterLink} from '@angular/router';
 
 @Component({
   selector: 'app-basket-page',
   templateUrl: './basket-page.component.html',
   imports: [
     MatButton,
-    BasketItemComponent
+    BasketItemComponent,
+    RouterLink
   ]
 })
 export class BasketPageComponent {
