@@ -1,0 +1,42 @@
+<div class="row align-items-start py-3 border-bottom">
+
+  <div class="col-md-3 text-center">
+    <img
+      class="img-fluid basket-item-img"
+      src="https://global.toyota/pages/models/images/20191018/thumbnail/corolla_w610_01.jpg"
+      alt="Car"
+    />
+  </div>
+
+  <div class="col-md-6">
+    <h6 class="fw-semibold mb-1">{{ item.car.brand }}</h6>
+    This vehicle is designed for professional and industrial use, offering reliable performance,
+    optimized fuel consumption, and high durability in demanding environments. It is suitable
+    for transport operations, on-site work, and long-term daily usage.
+
+  </div>
+
+  <div class="col-md-3 text-end pe-3">
+
+    <div class="fw-bold fs-6">
+      {{ 1000 | currency:'EUR'}}
+    </div>
+
+    <div class="d-flex justify-content-end align-items-center gap-2 mt-2">
+      <mat-select
+        class="quantity-select"
+        [value]="item.quantity"
+        (selectionChange)="onQuantityChange($event.value)">
+        @for (q of [0, 1, 2, 3, 4, 5]; track q) {
+          <mat-option [value]="q">{{ q }}</mat-option>
+        }
+      </mat-select>
+
+      <button mat-icon-button color="warn" (click)="onRemove()">
+        <mat-icon>delete</mat-icon>
+      </button>
+    </div>
+
+  </div>
+
+</div>

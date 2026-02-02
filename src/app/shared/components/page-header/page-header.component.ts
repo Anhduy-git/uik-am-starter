@@ -6,6 +6,7 @@ import {MatBadgeModule} from '@angular/material/badge';
 import {MatToolbar} from '@angular/material/toolbar';
 import {MatButton, MatIconButton} from '@angular/material/button';
 import {toSignal} from '@angular/core/rxjs-interop';
+import {RouterLink} from '@angular/router';
 
 @Component({
   selector: 'app-page-header',
@@ -17,6 +18,7 @@ import {toSignal} from '@angular/core/rxjs-interop';
     MatBadgeModule,
     MatIconButton,
     MatButton,
+    RouterLink,
   ],
   templateUrl: './page-header.component.html'
 })

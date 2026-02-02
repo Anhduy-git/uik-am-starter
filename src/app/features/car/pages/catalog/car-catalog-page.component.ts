@@ -1,4 +1,4 @@
-import {Component, HostBinding, inject, OnInit, signal} from '@angular/core';
+import {Component, DestroyRef, HostBinding, inject, OnInit, signal} from '@angular/core';
 import {UikAmModule} from "@visiativ/uik-am";
 import {MatButtonModule} from "@angular/material/button";
 import {MatCardModule} from "@angular/material/card";
@@ -14,6 +14,7 @@ import {MatToolbar} from '@angular/material/toolbar';
 import {MatPaginator, PageEvent} from '@angular/material/paginator';
 import {CarInfoDialogComponent} from '../../components/info/car-info-dialog.component';
 import {MatDialog} from '@angular/material/dialog';
+import {takeUntilDestroyed} from '@angular/core/rxjs-interop';
 
 
 @Component({
@@ -35,10 +36,12 @@ import {MatDialog} from '@angular/material/dialog';
   // styles are defined in src/theme/components/app/_catalog.scss
 })
 export class CarCatalogPageComponent implements OnInit {
+
   @HostBinding('class') class = 'app-car-catalog';
 
   private readonly carsService = inject(CarService);
   private readonly dialog = inject(MatDialog);
+  private readonly destroyRef = inject(DestroyRef);
 
   readonly cars = signal<Car[]>([]);
   readonly loading = signal(true);
@@ -63,9 +66,11 @@ export class CarCatalogPageComponent implements OnInit {
         }),
         finalize(() => {
           this.loading.set(false);
-        })
+        }),
+        takeUntilDestroyed(this.destroyRef)
       ).subscribe();
   }
+
 
   handlePageEvent(event: PageEvent) {
     this.pageIndex.set(event.pageIndex);

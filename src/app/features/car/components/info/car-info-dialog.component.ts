@@ -1,5 +1,5 @@
-import {Component, inject, Inject} from '@angular/core';
-import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import {Component, inject} from '@angular/core';
+import { MAT_DIALOG_DATA, MatDialogModule } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatIconModule } from '@angular/material/icon';
@@ -30,7 +30,6 @@ import {MatSelect} from '@angular/material/select';
 })
 export class CarInfoDialogComponent {
   readonly car = inject<Car>(MAT_DIALOG_DATA);
-  private readonly dialogRef = inject(MatDialogRef<CarInfoDialogComponent>);
   quantity = 1;
   readonly quantities = [1, 2, 3, 4, 5, 10];
 }

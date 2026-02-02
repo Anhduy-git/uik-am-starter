@@ -1,0 +1,6 @@
+.app-basket-item {
+  .basket-item-img {
+    max-height: 200px;
+    object-fit: contain;
+  }
+}
