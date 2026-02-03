@@ -3,6 +3,9 @@ import {MatButton} from '@angular/material/button';
 import {FormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
 import {MatFormField, MatHint, MatInput, MatLabel} from '@angular/material/input';
 import {MatCard} from '@angular/material/card';
+import {PaymentSuccessDialogComponent} from '../components/payment-success-dialog.component';
+import {PaymentProgressDialogComponent} from '../components/payment-progress-dialog.component';
+import {MatDialog} from '@angular/material/dialog';
 
 @Component({
   selector: 'app-checkout-page',
@@ -22,6 +25,7 @@ export class CheckoutPageComponent {
   @HostBinding('class') class = 'app-checkout-page';
 
   private readonly fb = inject(FormBuilder);
+  private readonly dialog = inject(MatDialog);
 
   readonly form = this.fb.group({
     // Name
@@ -47,6 +51,20 @@ export class CheckoutPageComponent {
       this.form.markAllAsTouched();
       return;
     }
-    console.log('form data:', this.form.getRawValue());
+    const dialogConfig = {
+      disableClose: true,
+      width: '360px',
+      maxWidth: '90vw'
+    };
+
+    const progressRef = this.dialog.open(PaymentProgressDialogComponent, dialogConfig);
+
+    setTimeout(() => {
+      progressRef.close();
+
+      this.dialog.open(PaymentSuccessDialogComponent, dialogConfig
+    );
+
+    }, 3000);
   }
 }
