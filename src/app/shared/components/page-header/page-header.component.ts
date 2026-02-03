@@ -6,8 +6,9 @@ import {MatBadgeModule} from '@angular/material/badge';
 import {MatToolbar} from '@angular/material/toolbar';
 import {MatButton, MatIconButton} from '@angular/material/button';
 import {toSignal} from '@angular/core/rxjs-interop';
-import {RouterLink} from '@angular/router';
+import {ActivatedRoute, NavigationEnd, Router, RouterLink} from '@angular/router';
 import {BasketService} from '../../../features/basket/shared/basket.service';
+import {filter, map} from 'rxjs';
 
 @Component({
   selector: 'app-page-header',
@@ -29,6 +30,8 @@ export class PageHeaderComponent {
   private readonly layoutBreakpointObserverService = inject(UikLayoutBreakpointObserverService);
   private readonly sidenavService = inject(UikSidenavService);
   private readonly basketService = inject(BasketService);
+  private router = inject(Router);
+  private route = inject(ActivatedRoute);
 
   layoutMatchesSmallViewport = toSignal(this.layoutBreakpointObserverService.matchesSmallViewport$);
 
@@ -37,4 +40,18 @@ export class PageHeaderComponent {
   toggleSidenav() {
     this.sidenavService.toggleSidenav();
   }
+
+  pageTitle = toSignal(
+    this.router.events.pipe(
+      filter(event => event instanceof NavigationEnd),
+      map(() => {
+        let current = this.route;
+        while (current.firstChild) {
+          current = current.firstChild;
+        }
+        return current.snapshot.data['title'] ?? '';
+      })
+    ),
+    { initialValue: '' }
+  );
 }

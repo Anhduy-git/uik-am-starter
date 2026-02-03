@@ -1,34 +1,36 @@
-<div class="container py-4">
+<app-page-layout>
+  <div class="container py-4">
 
-  <h4 class="mb-4 fw-semibold">Your Basket</h4>
+    <h4 class="mb-4 fw-semibold">Your Basket</h4>
 
-  @if (items().length > 0) {
+    @if (items().length > 0) {
 
-    <div class="card shadow-sm">
-      <div class="card-body">
+      <div class="card shadow-sm">
+        <div class="card-body">
 
-        @for (item of items(); track item.car.id) {
-          <app-basket-item [item]="item" />
-        }
+          @for (item of items(); track item.car.id) {
+            <app-basket-item [item]="item" />
+          }
 
+        </div>
       </div>
-    </div>
 
-    <div class="d-flex justify-content-end mt-4">
-      <button
-        mat-raised-button
-        color="primary"
-        [routerLink]="['/checkout']">
-        Place the order
-      </button>
-    </div>
+      <div class="d-flex justify-content-end mt-4">
+        <button
+          mat-raised-button
+          color="primary"
+          [routerLink]="['/checkout']">
+          Place the order
+        </button>
+      </div>
 
-  } @else {
+    } @else {
 
-    <div class="text-center text-muted py-5">
-      Your basket is empty
-    </div>
+      <div class="text-center text-muted py-5">
+        Your basket is empty
+      </div>
 
-  }
+    }
 
-</div>
+  </div>
+</app-page-layout>

@@ -6,6 +6,7 @@ import {MatCard} from '@angular/material/card';
 import {CurrencyPipe} from '@angular/common';
 import {BasketItemComponent} from '../components/basket-item.component';
 import {RouterLink} from '@angular/router';
+import {PageLayoutComponent} from '../../../layout/page-layout/page-layout.component';
 
 @Component({
   selector: 'app-basket-page',
@@ -13,7 +14,8 @@ import {RouterLink} from '@angular/router';
   imports: [
     MatButton,
     BasketItemComponent,
-    RouterLink
+    RouterLink,
+    PageLayoutComponent
   ]
 })
 export class BasketPageComponent {

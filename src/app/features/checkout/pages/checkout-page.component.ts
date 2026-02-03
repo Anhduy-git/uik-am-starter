@@ -6,6 +6,7 @@ import {MatCard} from '@angular/material/card';
 import {PaymentSuccessDialogComponent} from '../components/payment-success-dialog.component';
 import {PaymentProgressDialogComponent} from '../components/payment-progress-dialog.component';
 import {MatDialog} from '@angular/material/dialog';
+import {PageLayoutComponent} from '../../../layout/page-layout/page-layout.component';
 
 @Component({
   selector: 'app-checkout-page',
@@ -17,7 +18,8 @@ import {MatDialog} from '@angular/material/dialog';
     ReactiveFormsModule,
     MatCard,
     MatHint,
-    MatButton
+    MatButton,
+    PageLayoutComponent
 
   ]
 })

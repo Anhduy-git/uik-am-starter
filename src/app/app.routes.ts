@@ -8,9 +8,9 @@ export const routes: Routes = [
   {
     path: '', component: MainLayoutComponent, children: [
       {path: '', redirectTo: 'cars', pathMatch: 'full'},
-      {path: 'cars', component: CarCatalogPageComponent},
-      {path: 'basket', component: BasketPageComponent},
-      {path: 'checkout', component: CheckoutPageComponent},
+      {path: 'cars', component: CarCatalogPageComponent, data: {title: 'Car catalog'}},
+      {path: 'basket', component: BasketPageComponent, data: {title: 'My basket'}},
+      {path: 'checkout', component: CheckoutPageComponent, data: {title: 'Checkout'}},
     ]
   }
 ];
