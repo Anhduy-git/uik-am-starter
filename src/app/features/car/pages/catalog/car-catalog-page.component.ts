@@ -39,9 +39,8 @@ export class CarCatalogPageComponent implements OnInit {
 
   @HostBinding('class') class = 'app-car-catalog';
 
-  private readonly carsService = inject(CarService);
-  private readonly dialog = inject(MatDialog);
-  private readonly destroyRef = inject(DestroyRef);
+  private readonly _carsService = inject(CarService);
+  private readonly _dialog = inject(MatDialog);
 
   readonly cars = signal<Car[]>([]);
   readonly loading = signal(true);
@@ -55,9 +54,10 @@ export class CarCatalogPageComponent implements OnInit {
 
   private loadCars(): void {
     this.loading.set(true);
-    this.carsService
+    this._carsService
       .list()
       .pipe(
+        takeUntilDestroyed(),
         tap((cars) => {
           this.cars.set(cars ?? []);
         }),
@@ -66,8 +66,7 @@ export class CarCatalogPageComponent implements OnInit {
         }),
         finalize(() => {
           this.loading.set(false);
-        }),
-        takeUntilDestroyed(this.destroyRef)
+        })
       ).subscribe();
   }
 
@@ -78,7 +77,7 @@ export class CarCatalogPageComponent implements OnInit {
   }
 
   openCarInfo(car: Car): void {
-    this.dialog.open(CarInfoDialogComponent, {
+    this._dialog.open(CarInfoDialogComponent, {
       data: car,
       width: '900px',
       maxWidth: '95vw',
