@@ -10,11 +10,15 @@
 
   <div class="d-flex align-items-center gap-2">
 
-    <button mat-icon-button aria-label="Favorites">
+    <button mat-icon-button
+            matTooltip="Favorite products"
+            aria-label="Favorites"
+            [routerLink]="['/favorites']">
       <mat-icon>star_border</mat-icon>
     </button>
 
     <button mat-icon-button
+            matTooltip="Shopping cart"
             aria-label="Cart"
             [routerLink]="['/basket']"
             [matBadge]="basketCount()"
@@ -23,7 +27,9 @@
       <mat-icon>shopping_cart</mat-icon>
     </button>
 
-    <button mat-icon-button aria-label="Help">
+    <button mat-icon-button
+            matTooltip="Help"
+            aria-label="Help">
       <mat-icon>help_outline</mat-icon>
     </button>
 

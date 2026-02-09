@@ -31,12 +31,12 @@ import {Product} from '../../shared/product';
   templateUrl: './product-info-dialog.component.html',
 })
 export class ProductInfoDialogComponent {
-  readonly product = inject<Product>(MAT_DIALOG_DATA);
+  protected readonly product = inject<Product>(MAT_DIALOG_DATA);
   private readonly _basketService = inject(BasketService);
   private readonly _dialogRef = inject(MatDialogRef<ProductInfoDialogComponent>);
 
   quantity = 1;
-  readonly quantities = [1, 2, 3, 4, 5, 10];
+  protected readonly quantities = [1, 2, 3, 4, 5, 10];
 
   addToCart() {
     this._basketService.add(this.product, this.quantity);

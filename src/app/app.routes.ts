@@ -16,9 +16,10 @@ export const routes: Routes = [
 
       // UIK version
       {path: '', redirectTo: 'products', pathMatch: 'full'},
-      {path: 'products', component: ProductCatalogPageComponent, data: {title: 'Product catalog'}},
-      {path: 'basket', component: BasketPageComponent, data: {title: 'My basket'}},
-      {path: 'checkout', component: CheckoutPageComponent, data: {title: 'Checkout'}},
+      {path: 'products', component: ProductCatalogPageComponent},
+      {path: 'favorites', component: ProductCatalogPageComponent, data: {favoritesOnly: true}},
+      {path: 'basket', component: BasketPageComponent},
+      {path: 'checkout', component: CheckoutPageComponent},
     ]
   }
 ];

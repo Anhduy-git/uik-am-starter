@@ -16,8 +16,8 @@
     <button mat-icon-button (click)="onFavoriteIconClick(product)">
       <mat-icon
         class="material-symbols-outlined"
-        [class.uik-color-cat-yellow]="product.isFavorite"
-        [class.filled]="product.isFavorite">
+        [class.uik-color-cat-yellow]="isFavorite(product.id)"
+        [class.filled]="isFavorite(product.id)">
         star
       </mat-icon>
     </button>

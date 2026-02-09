@@ -2,7 +2,7 @@ import {Component, computed, DestroyRef, HostBinding, inject, OnInit, signal} fr
 import {UIK_DIALOG_CONFIG_PRESETS, UikAmModule, UikAppContextHandler} from "@visiativ/uik-am";
 import {MatButtonModule} from "@angular/material/button";
 import {MatCardModule} from "@angular/material/card";
-import {catchError, finalize, of, tap} from 'rxjs';
+import {catchError, finalize, map, of, tap} from 'rxjs';
 import {MatProgressSpinner} from '@angular/material/progress-spinner';
 import {MatIcon} from '@angular/material/icon';
 import {MatInput} from '@angular/material/input';
@@ -17,6 +17,8 @@ import {ProductListComponent} from '../components/list/product-list.component';;
 import {FormsModule} from '@angular/forms';
 import {MatFormField, MatPrefix} from '@angular/material/form-field';
 import {ProductInfoDialogComponent} from '../components/info/product-info-dialog.component';
+import {ActivatedRoute} from '@angular/router';
+import {FavoriteProductService} from '../shared/favorite-product.service';
 
 
 @Component({
@@ -44,26 +46,35 @@ export class ProductCatalogPageComponent implements OnInit {
   @HostBinding('class') class = 'app-product-catalog';
 
   private readonly _productService = inject(ProductService);
+  private readonly _favoriteProductService = inject(FavoriteProductService);
+
   private readonly _dialog = inject(MatDialog);
   private readonly _destroyRef = inject(DestroyRef);
   private readonly _dialogConfigPresets = inject(UIK_DIALOG_CONFIG_PRESETS);
   private readonly _uikAppContextHandler = inject(UikAppContextHandler);
+  private readonly _route = inject(ActivatedRoute);
 
-  readonly products = signal<Product[]>([]);
-  readonly loading = signal(true);
-  readonly total = signal(100);
-  readonly pageSize = signal(10);
-  readonly pageIndex = signal(0);
+  protected readonly products = signal<Product[]>([]);
+  protected readonly loading = signal(true);
+  protected readonly total = signal(100);
+  protected readonly pageSize = signal(10);
+  protected readonly pageIndex = signal(0);
   protected readonly filterValue = signal('');
-
+  protected readonly favoritesOnly = signal(false);
 
 
   ngOnInit(): void {
+    const favoritesOnly =
+      this._route.snapshot.data['favoritesOnly'] ?? false;
+
+    this.favoritesOnly.set(favoritesOnly);
+
     this._uikAppContextHandler.setAppContext({
       applicationName: 'ZBL Industries',
       title: 'ZBL Industries',
-      subtitle: 'Product catalog'
+      subtitle: favoritesOnly ? 'Favorite products catalog' : 'Product catalog'
     });
+
     this.loadProducts();
   }
 
@@ -73,8 +84,12 @@ export class ProductCatalogPageComponent implements OnInit {
       .list()
       .pipe(
         takeUntilDestroyed(this._destroyRef),
+        map(products => {
+          const listProduct = products ?? [];
+          return this.favoritesOnly() ?
+            listProduct.filter(product => this._favoriteProductService.isFavorite(product.id)) : listProduct;
+        }),
         tap((products) => {
-          console.log(products);
           this.products.set(products ?? []);
         }),
         catchError(() => {

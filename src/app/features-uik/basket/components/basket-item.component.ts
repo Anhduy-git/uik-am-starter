@@ -25,15 +25,13 @@ export class BasketItemComponent {
 
   @Input() item!: BasketItem;
 
-  readonly FIXED_PRICE = 10000;
-
-  private readonly basketService = inject(BasketService);
+  private readonly _basketService = inject(BasketService);
 
   onRemove(): void {
-    this.basketService.remove(this.item.product.id);
+    this._basketService.remove(this.item.product.id);
   }
 
   onQuantityChange(quantity: number): void {
-    this.basketService.updateQuantity(this.item.product.id, quantity);
+    this._basketService.updateQuantity(this.item.product.id, quantity);
   }
 }

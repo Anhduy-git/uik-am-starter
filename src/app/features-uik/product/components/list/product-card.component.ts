@@ -7,6 +7,7 @@ import {MatIcon} from '@angular/material/icon';
 import {MatMenu, MatMenuItem, MatMenuTrigger} from '@angular/material/menu';
 import {BasketService} from '../../../basket/shared/basket.service';
 import {Product} from '../../shared/product';
+import {FavoriteProductService} from '../../shared/favorite-product.service';
 
 @Component({
   selector: ' app-product-card',
@@ -19,17 +20,22 @@ export class ProductCardComponent {
 
   @Output() infoClick = new EventEmitter<Product>();
 
-  private readonly basketService = inject(BasketService);
+  private readonly _basketService = inject(BasketService);
+  private readonly _favoriteProductService = inject(FavoriteProductService);
 
   onInfo(): void {
     this.infoClick.emit(this.product);
   }
 
   addToCart(): void {
-    this.basketService.add(this.product);
+    this._basketService.add(this.product);
   }
 
   onFavoriteIconClick(product: Product) {
-    product.isFavorite = !product.isFavorite;
+    this._favoriteProductService.toggle(product.id)
+  }
+
+  isFavorite(id: string) {
+    return this._favoriteProductService.isFavorite(id);
   }
 }

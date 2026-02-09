@@ -22,8 +22,8 @@ import {UikAppContextHandler} from '@visiativ/uik-am';
 export class BasketPageComponent implements OnInit {
   @HostBinding('class') class = 'app-basket-page';
 
-  readonly basket = inject(BasketService);
-  readonly items = this.basket.items;
+  protected readonly basket = inject(BasketService);
+  protected readonly items = this.basket.items;
   private readonly _uikAppContextHandler = inject(UikAppContextHandler);
 
   ngOnInit(): void {

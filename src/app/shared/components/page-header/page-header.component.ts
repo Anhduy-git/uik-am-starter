@@ -8,6 +8,7 @@ import {MatIconButton} from '@angular/material/button';
 import {toSignal} from '@angular/core/rxjs-interop';
 import {RouterLink} from '@angular/router';
 import {BasketService} from '../../../features-uik/basket/shared/basket.service';
+import {MatTooltip} from '@angular/material/tooltip';
 
 @Component({
   selector: 'app-page-header',
@@ -19,6 +20,7 @@ import {BasketService} from '../../../features-uik/basket/shared/basket.service'
     MatBadgeModule,
     MatIconButton,
     RouterLink,
+    MatTooltip,
   ],
   templateUrl: './page-header.component.html'
 })

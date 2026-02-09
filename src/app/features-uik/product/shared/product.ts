@@ -15,5 +15,4 @@ export interface Product {
   currency: string,
   image: string,
   specifications: Specification[],
-  isFavorite?: boolean,
 }
