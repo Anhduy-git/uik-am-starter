@@ -4,7 +4,7 @@
 
       <mat-form-field appearance="outline" class="uik-filter-input">
         <mat-icon matPrefix>filter_list</mat-icon>
-        <input matInput [(ngModel)]="filterValue" placeholder="Filter" />
+        <input matInput [ngModel]="filterValue()" (ngModelChange)="filterValue.set($event)" placeholder="Filter" />
         <mat-icon matSuffix (click)="resetFilter()"
                   class="uik-cursor-pointer"
                   [class.uik-invisible]="!filterValue">close</mat-icon>
@@ -25,7 +25,7 @@
         </button>
       </div>
     </mat-toolbar>
-    <app-product-list [products]="products()" (info)="openMediumDialog($event)"></app-product-list>
+    <app-product-list [products]="filteredProducts()" (info)="openMediumDialog($event)"></app-product-list>
     <mat-paginator
       class="my-2 rounded-3"
       [length]="total()"

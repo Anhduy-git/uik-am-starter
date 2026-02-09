@@ -1,4 +1,4 @@
-import {Component, DestroyRef, HostBinding, inject, OnInit, signal} from '@angular/core';
+import {Component, computed, DestroyRef, HostBinding, inject, OnInit, signal} from '@angular/core';
 import {UIK_DIALOG_CONFIG_PRESETS, UikAmModule, UikAppContextHandler} from "@visiativ/uik-am";
 import {MatButtonModule} from "@angular/material/button";
 import {MatCardModule} from "@angular/material/card";
@@ -54,7 +54,7 @@ export class ProductCatalogPageComponent implements OnInit {
   readonly total = signal(100);
   readonly pageSize = signal(10);
   readonly pageIndex = signal(0);
-  protected filterValue = '';
+  protected readonly filterValue = signal('');
 
 
 
@@ -99,9 +99,19 @@ export class ProductCatalogPageComponent implements OnInit {
     });
   }
 
-  openMediumDialog = (product: Product): void => this.openDialog(product, this._dialogConfigPresets.large);
+  openMediumDialog = (product: Product): void => this.openDialog(product,
+    this._dialogConfigPresets.large);
+
+  filteredProducts = computed(() => {
+    const filterValue = this.filterValue().trim().toLowerCase();
+    if (!filterValue) {
+      return this.products();
+    }
+    return this.products().filter(
+      (product) => product.name.toLowerCase().includes(filterValue));
+  })
 
   resetFilter(): void {
-    this.filterValue = '';
+    this.filterValue.set('');
   }
 }
