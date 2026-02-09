@@ -1,0 +1,115 @@
+<app-page-layout>
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-12 col-md-10 col-lg-8 col-xl-6">
+
+        <mat-card appearance="outlined" class="p-3">
+          <form [formGroup]="formGroup" (ngSubmit)="submit()">
+
+            <h5 class="uik-h5 mb-2">Name</h5>
+
+            <div class="row g-3 mb-3">
+              <div class="col-12 col-md-6">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Full name</mat-label>
+                  <input matInput formControlName="fullName" />
+                </mat-form-field>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Phone number</mat-label>
+                  <uik-intl-tel-input [formControl]="telControl"></uik-intl-tel-input>
+                  <mat-hint>Example: +33605040302 for a French number.</mat-hint>
+                  @if (telControl.hasError('uik_invalid_tel_number')) {
+                    <mat-error>{{ telControl.getError('uik_invalid_tel_number_description') }}</mat-error>
+                  }
+                </mat-form-field>
+              </div>
+
+              <div class="col-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Email</mat-label>
+                  <input matInput formControlName="email" />
+                </mat-form-field>
+              </div>
+            </div>
+
+
+            <h5 class="uik-h5 mb-2">Delivery Address</h5>
+
+            <div class="row g-3 mb-3">
+              <div class="col-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Address</mat-label>
+                  <input matInput formControlName="address" />
+                </mat-form-field>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>City</mat-label>
+                  <input matInput formControlName="city" />
+                </mat-form-field>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Zip</mat-label>
+                  <input matInput formControlName="zip" />
+                </mat-form-field>
+              </div>
+
+              <div class="col-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Country</mat-label>
+                  <input matInput formControlName="country" />
+                </mat-form-field>
+              </div>
+            </div>
+
+            <h5 class="uik-h5 mb-2">Payment</h5>
+
+            <div class="row g-3">
+              <div class="col-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Card number</mat-label>
+                  <input matInput formControlName="cardNumber" />
+                </mat-form-field>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>MM/YY</mat-label>
+                  <input matInput formControlName="expiry" placeholder="MM/YY" />
+                </mat-form-field>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>CVV</mat-label>
+                  <input matInput formControlName="cvv" />
+                </mat-form-field>
+              </div>
+
+              <div class="col-12">
+                <mat-form-field appearance="outline" class="w-100">
+                  <mat-label>Full name</mat-label>
+                  <input matInput formControlName="cardHolder" />
+                </mat-form-field>
+              </div>
+            </div>
+
+            <div class="d-flex justify-content-end mt-4">
+              <button mat-raised-button color="primary" type="submit">
+                Submit Payment
+              </button>
+            </div>
+
+          </form>
+        </mat-card>
+
+      </div>
+    </div>
+  </div>
+</app-page-layout>

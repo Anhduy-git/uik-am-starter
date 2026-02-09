@@ -4,17 +4,9 @@
       <mat-icon aria-label="Toggle sidenav">menu</mat-icon>
     </button>
   }
-  <div class="d-flex align-items-center gap-3">
 
-    <div class="d-flex flex-column">
-      <span class="fw-semibold">Duy Industries</span>
-      <span class="mat-body-2">{{ pageTitle() }}</span>
-
-    </div>
-
-  </div>
-
-  <span class="flex-grow-1"></span>
+  <uik-toolbar-app-context/>
+  <div class="toolbar-spacer"></div>
 
   <div class="d-flex align-items-center gap-2">
 
@@ -25,7 +17,7 @@
     <button mat-icon-button
             aria-label="Cart"
             [routerLink]="['/basket']"
-            matBadge="{{basketCount()}}"
+            [matBadge]="basketCount()"
             [matBadgeHidden]="basketCount() === 0"
     >
       <mat-icon>shopping_cart</mat-icon>
@@ -35,10 +27,7 @@
       <mat-icon>help_outline</mat-icon>
     </button>
 
-    <button mat-button class="d-flex align-items-center gap-2" aria-label="User menu">
-      <span class="fw-semibold">MR Duy</span>
-      <mat-icon>expand_more</mat-icon>
-    </button>
+    <uik-user-profile-button fullName="Marcus Stanley"></uik-user-profile-button>
 
   </div>
 

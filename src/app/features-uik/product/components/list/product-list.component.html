@@ -1,0 +1,9 @@
+
+<div class="product-grid">
+  @for (product of products; track product.id) {
+    <app-product-card
+      [product]="product"
+      (infoClick)="onInfo($event)">
+    </app-product-card>
+  }
+</div>

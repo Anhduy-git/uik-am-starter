@@ -1,0 +1,107 @@
+import {Component, DestroyRef, HostBinding, inject, OnInit, signal} from '@angular/core';
+import {UIK_DIALOG_CONFIG_PRESETS, UikAmModule, UikAppContextHandler} from "@visiativ/uik-am";
+import {MatButtonModule} from "@angular/material/button";
+import {MatCardModule} from "@angular/material/card";
+import {catchError, finalize, of, tap} from 'rxjs';
+import {MatProgressSpinner} from '@angular/material/progress-spinner';
+import {MatIcon} from '@angular/material/icon';
+import {MatInput} from '@angular/material/input';
+import {MatToolbar} from '@angular/material/toolbar';
+import {MatPaginator, PageEvent} from '@angular/material/paginator';
+import {MatDialog, MatDialogConfig} from '@angular/material/dialog';
+import {takeUntilDestroyed} from '@angular/core/rxjs-interop';
+import {ProductService} from '../shared/product.service';
+import {Product} from '../shared/product';
+import {PageLayoutComponent} from '../../../layout/page-layout/page-layout.component';
+import {ProductListComponent} from '../components/list/product-list.component';;
+import {FormsModule} from '@angular/forms';
+import {MatFormField, MatPrefix} from '@angular/material/form-field';
+import {ProductInfoDialogComponent} from '../components/info/product-info-dialog.component';
+
+
+@Component({
+  selector: 'app-product-catalog',
+  imports: [
+    UikAmModule,
+    MatButtonModule,
+    MatCardModule,
+    PageLayoutComponent,
+    MatProgressSpinner,
+    MatIcon,
+    MatFormField,
+    MatPrefix,
+    MatInput,
+    MatToolbar,
+    MatPaginator,
+    ProductListComponent,
+    FormsModule,
+  ],
+  templateUrl: './product-catalog-page.component.html',
+  // styles are defined in src/theme/components/app/_catalog.scss
+})
+export class ProductCatalogPageComponent implements OnInit {
+
+  @HostBinding('class') class = 'app-product-catalog';
+
+  private readonly _productService = inject(ProductService);
+  private readonly _dialog = inject(MatDialog);
+  private readonly _destroyRef = inject(DestroyRef);
+  private readonly _dialogConfigPresets = inject(UIK_DIALOG_CONFIG_PRESETS);
+  private readonly _uikAppContextHandler = inject(UikAppContextHandler);
+
+  readonly products = signal<Product[]>([]);
+  readonly loading = signal(true);
+  readonly total = signal(100);
+  readonly pageSize = signal(10);
+  readonly pageIndex = signal(0);
+  protected filterValue = '';
+
+
+
+  ngOnInit(): void {
+    this._uikAppContextHandler.setAppContext({
+      applicationName: 'ZBL Industries',
+      title: 'ZBL Industries',
+      subtitle: 'Product catalog'
+    });
+    this.loadProducts();
+  }
+
+  private loadProducts(): void {
+    this.loading.set(true);
+    this._productService
+      .list()
+      .pipe(
+        takeUntilDestroyed(this._destroyRef),
+        tap((products) => {
+          console.log(products);
+          this.products.set(products ?? []);
+        }),
+        catchError(() => {
+          return of([] as Product[]);
+        }),
+        finalize(() => {
+          this.loading.set(false);
+        })
+      ).subscribe();
+  }
+
+
+  handlePageEvent(event: PageEvent) {
+    this.pageIndex.set(event.pageIndex);
+    this.pageSize.set(event.pageSize);
+  }
+
+  openDialog(product: Product, configPreset: MatDialogConfig<any>): void {
+    this._dialog.open(ProductInfoDialogComponent, {
+      ...configPreset,
+      data: product
+    });
+  }
+
+  openMediumDialog = (product: Product): void => this.openDialog(product, this._dialogConfigPresets.large);
+
+  resetFilter(): void {
+    this.filterValue = '';
+  }
+}

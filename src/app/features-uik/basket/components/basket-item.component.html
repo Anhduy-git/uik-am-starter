@@ -1,0 +1,74 @@
+<div style="background: white" class="border rounded p-2 d-flex gap-4 align-items-stretch mb-3">
+
+  <div class="flex-shrink-0 d-flex align-items-center border" style="width: 350px;">
+    <img
+      class="w-100"
+      [src]="'/api' + item.product.image"
+      [alt]="item.product.name"
+    />
+  </div>
+
+  <div class="flex-grow-1">
+
+    <div class="uik-h4 mb-3">
+      {{ item.product.name }}
+    </div>
+
+    <div class="d-flex flex-wrap gap-2 mb-3">
+      @for (tag of item.product.tags; track tag) {
+        <mat-chip color="cat-peacock" class="uik-categorical-chip">
+          {{ tag }}
+        </mat-chip>
+      }
+    </div>
+
+    <div class="mat-body mb-3">
+      {{ item.product.description }}
+    </div>
+
+    <div class="mat-body mb-3">
+      FREE Delivery October 11, 2024
+    </div>
+
+    <mat-chip color="error" class="uik-semantic-chip mb-3">
+      Limited time offer
+    </mat-chip>
+
+    <div class="d-flex gap-2 mb-2">
+      @if (item.product.discount) {
+        <div class="uik-h5 uik-color-error">
+          {{ item.product.discount }}
+        </div>
+      }
+
+      <div class="uik-h5">
+        {{ item.product.price | currency:'EUR':'symbol':'1.0-0' }}
+      </div>
+    </div>
+
+    <div class="d-flex gap-2 align-items-center">
+
+      <mat-form-field style="width: 80px;">
+        <mat-select
+          [value]="item.quantity"
+          (selectionChange)="onQuantityChange($event.value)"
+        >
+          @for (quantity of [1,2,3,4,5,6,7,8,9,10]; track quantity) {
+            <mat-option [value]="quantity">{{ quantity }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <button
+        mat-icon-button
+        aria-label="Remove item"
+        (click)="onRemove()"
+      >
+        <mat-icon>delete</mat-icon>
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

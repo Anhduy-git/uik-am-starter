@@ -1,0 +1,39 @@
+<mat-card appearance="outlined" style="max-width: 330px;" class="p-1">
+  <img class="product-image" [src]="'/api' + product.image" [alt]="product.name">
+  <mat-card-header>
+    <mat-card-title>{{ product.name }}</mat-card-title>
+    <mat-card-subtitle>{{ product.brand }}</mat-card-subtitle>
+  </mat-card-header>
+
+  <mat-card-actions>
+    <button mat-button color="primary" (click)="addToCart()">
+      <mat-icon>add_shopping_cart</mat-icon>
+      Add to cart
+    </button>
+
+    <span class="flex-grow-1"></span>
+
+    <button mat-icon-button>
+      <mat-icon>star_outline</mat-icon>
+    </button>
+
+    <button mat-icon-button (click)="onInfo()">
+      <mat-icon>info</mat-icon>
+    </button>
+
+    <button mat-icon-button [matMenuTriggerFor]="menu">
+      <mat-icon>more_vert</mat-icon>
+    </button>
+  </mat-card-actions>
+</mat-card>
+
+<mat-menu #menu="matMenu">
+  <button mat-menu-item>
+    <mat-icon>visibility</mat-icon>
+    View details
+  </button>
+  <button mat-menu-item>
+    <mat-icon>check_circle</mat-icon>
+    Select
+  </button>
+</mat-menu>

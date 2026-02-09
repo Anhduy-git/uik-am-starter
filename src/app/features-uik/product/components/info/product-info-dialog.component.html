@@ -1,0 +1,89 @@
+<button
+  mat-icon-button
+  title="Close"
+  class="position-absolute top-0 end-0 m-3"
+  (click)="onClose()"
+>
+  <mat-icon>close</mat-icon>
+</button>
+
+<mat-dialog-content class="py-4">
+
+  <div class="d-flex gap-4 align-items-stretch">
+
+    <div
+      class="flex-shrink-0 d-flex align-items-center border"
+      style="width: 500px;"
+    >
+      <img
+        class="w-100"
+        [src]="'/api' + product.image"
+        [alt]="product.name"
+      />
+    </div>
+
+    <div class="flex-grow-1">
+      <div class="uik-h4 mb-3">
+        {{ product.name }}
+      </div>
+
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        @for (tag of product.tags; track tag) {
+          <mat-chip color="cat-peacock" class="uik-categorical-chip">
+            {{ tag }}
+          </mat-chip>
+        }
+      </div>
+
+      <div class="mat-body mb-3">
+        {{ product.description }}
+      </div>
+
+      <div class="uik-color-primary mb-3">
+        <strong>Warranty: {{product.warranty}}</strong>
+      </div>
+
+      <div class="mat-body mb-3">
+        @for(specification of product.specifications; track specification.label) {
+          <div><strong>{{specification.label}}:</strong> {{specification.value}}</div>
+        }
+        <div><strong>Warning: </strong>{{product.warning}}</div>
+      </div>
+
+      <mat-chip color="error" class="uik-semantic-chip mb-3">
+        Limited time offer
+      </mat-chip>
+
+      <div class="d-flex gap-2 mb-3">
+        @if (product.discount) {
+          <div class="uik-h4 uik-color-error">
+            {{ product.discount }}
+          </div>
+        }
+
+        <div class="uik-h4">
+          {{ product.price | currency:'EUR':'symbol':'1.0-0' }}
+        </div>
+      </div>
+
+      <div class="d-flex gap-3">
+
+        <mat-form-field style="width: 150px;">
+          <mat-label>Quantity</mat-label>
+          <mat-select [(value)]="quantity">
+            @for (quantity of quantities; track quantity) {
+              <mat-option [value]="quantity">{{ quantity }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <button mat-raised-button color="primary" (click)="addToCart()">
+          <mat-icon>add_shopping_cart</mat-icon>
+          Add to cart
+        </button>
+
+      </div>
+    </div>
+
+  </div>
+</mat-dialog-content>

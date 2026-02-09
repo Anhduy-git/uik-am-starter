@@ -1,0 +1,39 @@
+<app-page-layout>
+  <div class="mx-5">
+    <mat-toolbar class="uik-header-large uik-color-white-bg p-2 mt-5 mb-2 rounded-3">
+
+      <mat-form-field appearance="outline" class="uik-filter-input">
+        <mat-icon matPrefix>filter_list</mat-icon>
+        <input matInput [(ngModel)]="filterValue" placeholder="Filter" />
+        <mat-icon matSuffix (click)="resetFilter()"
+                  class="uik-cursor-pointer"
+                  [class.uik-invisible]="!filterValue">close</mat-icon>
+      </mat-form-field>
+
+
+      <div class="toolbar-spacer"></div>
+
+      <div class="d-flex align-items-center gap-2">
+        <span class="uik-h4">{{ products().length }} products</span>
+
+        <button matIconButton>
+          <mat-icon>grid_view</mat-icon>
+        </button>
+
+        <button matIconButton>
+          <mat-icon>view_list</mat-icon>
+        </button>
+      </div>
+    </mat-toolbar>
+    <app-product-list [products]="products()" (info)="openMediumDialog($event)"></app-product-list>
+    <mat-paginator
+      class="my-2 rounded-3"
+      [length]="total()"
+      [pageSize]="pageSize()"
+      [pageIndex]="pageIndex()"
+      [pageSizeOptions]="[10, 20, 50]"
+      (page)="handlePageEvent($event)">
+    </mat-paginator>
+  </div>
+
+</app-page-layout>

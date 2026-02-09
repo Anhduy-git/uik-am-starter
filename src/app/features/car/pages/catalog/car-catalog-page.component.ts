@@ -41,6 +41,7 @@ export class CarCatalogPageComponent implements OnInit {
 
   private readonly _carsService = inject(CarService);
   private readonly _dialog = inject(MatDialog);
+  private readonly destroyRef = inject(DestroyRef);
 
   readonly cars = signal<Car[]>([]);
   readonly loading = signal(true);
@@ -57,8 +58,9 @@ export class CarCatalogPageComponent implements OnInit {
     this._carsService
       .list()
       .pipe(
-        takeUntilDestroyed(),
+        takeUntilDestroyed(this.destroyRef),
         tap((cars) => {
+          console.log(cars)
           this.cars.set(cars ?? []);
         }),
         catchError(() => {

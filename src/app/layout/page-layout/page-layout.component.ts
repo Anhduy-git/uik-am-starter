@@ -18,7 +18,7 @@ import {PageHeaderComponent} from '../../shared/components/page-header/page-head
 export class PageLayoutComponent implements OnInit {
   private readonly uikSidenavService = inject(UikSidenavService);
 
-  @HostBinding('class') class = 'app-main-layout';
+  @HostBinding('class') class = 'app-page-layout';
 
   sidenavLayout = toSignal(this.uikSidenavService.sidenavLayout$);
 

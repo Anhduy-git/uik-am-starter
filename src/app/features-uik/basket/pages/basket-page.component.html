@@ -1,0 +1,27 @@
+<app-page-layout>
+  <div class="container py-4">
+
+    @if (items().length > 0) {
+          @for (item of items(); track item.product.id) {
+            <app-basket-item [item]="item" />
+          }
+
+      <div class="d-flex justify-content-end mt-4">
+        <button
+          mat-raised-button
+          color="primary"
+          [routerLink]="['/checkout']">
+          Place the order
+        </button>
+      </div>
+
+    } @else {
+
+      <div class="text-center text-muted py-5">
+        Your basket is empty
+      </div>
+
+    }
+
+  </div>
+</app-page-layout>
