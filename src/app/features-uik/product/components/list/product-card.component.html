@@ -1,4 +1,10 @@
-<mat-card appearance="outlined" style="max-width: 330px;" class="p-1">
+<mat-card appearance="outlined" style="max-width: 330px;" class="p-1 product-card">
+  <mat-checkbox
+    class="select-checkbox"
+    [checked]="product.selected"
+    (change)="onSelect(product)"
+  >
+  </mat-checkbox>
   <img class="product-image" [src]="'/api' + product.image" [alt]="product.name">
   <mat-card-header>
     <mat-card-title>{{ product.name }}</mat-card-title>

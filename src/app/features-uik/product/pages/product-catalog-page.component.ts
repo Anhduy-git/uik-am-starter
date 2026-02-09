@@ -19,6 +19,8 @@ import {MatFormField, MatPrefix} from '@angular/material/form-field';
 import {ProductInfoDialogComponent} from '../components/info/product-info-dialog.component';
 import {ActivatedRoute} from '@angular/router';
 import {FavoriteProductService} from '../shared/favorite-product.service';
+import {MatCheckbox} from '@angular/material/checkbox';
+import {BasketService} from '../../basket/shared/basket.service';
 
 
 @Component({
@@ -37,6 +39,7 @@ import {FavoriteProductService} from '../shared/favorite-product.service';
     MatPaginator,
     ProductListComponent,
     FormsModule,
+    MatCheckbox,
   ],
   templateUrl: './product-catalog-page.component.html',
   // styles are defined in src/theme/components/app/_catalog.scss
@@ -46,6 +49,7 @@ export class ProductCatalogPageComponent implements OnInit {
   @HostBinding('class') class = 'app-product-catalog';
 
   private readonly _productService = inject(ProductService);
+  private readonly _basketService = inject(BasketService);
   private readonly _favoriteProductService = inject(FavoriteProductService);
 
   private readonly _dialog = inject(MatDialog);
@@ -61,6 +65,7 @@ export class ProductCatalogPageComponent implements OnInit {
   protected readonly pageIndex = signal(0);
   protected readonly filterValue = signal('');
   protected readonly favoritesOnly = signal(false);
+  protected readonly selectedProducts = signal<Product[]>([]);
 
 
   ngOnInit(): void {
@@ -114,7 +119,7 @@ export class ProductCatalogPageComponent implements OnInit {
     });
   }
 
-  openMediumDialog = (product: Product): void => this.openDialog(product,
+  openLargeDialog = (product: Product): void => this.openDialog(product,
     this._dialogConfigPresets.large);
 
   filteredProducts = computed(() => {
@@ -128,5 +133,24 @@ export class ProductCatalogPageComponent implements OnInit {
 
   resetFilter(): void {
     this.filterValue.set('');
+  }
+
+  onSelect(selectedProduct: Product[]): void {
+    this.selectedProducts.set(selectedProduct);
+  }
+
+  clearSelection(): void {
+    this.products().forEach(p => p.selected = false);
+    this.selectedProducts.set([]);
+  }
+
+  selectedCount = computed(() => this.selectedProducts().length);
+
+  addSelectedProductsToCart(): void {
+    this.selectedProducts().forEach(product => this._basketService.add(product));
+  }
+
+  addFavoriteProducts(): void {
+    this.selectedProducts().forEach(product => this._favoriteProductService.toggle(product.id));
   }
 }

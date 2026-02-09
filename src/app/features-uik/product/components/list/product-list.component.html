@@ -3,7 +3,8 @@
   @for (product of products; track product.id) {
     <app-product-card
       [product]="product"
-      (infoClick)="onInfo($event)">
+      (infoClick)="onInfo($event)"
+      (selectionChange)="onSelect()">
     </app-product-card>
   }
 </div>

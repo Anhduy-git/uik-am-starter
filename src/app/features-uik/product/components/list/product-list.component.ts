@@ -14,8 +14,13 @@ export class ProductListComponent {
   @HostBinding('class') class = 'app-product-list';
   @Input() products: Product[] = [];
   @Output() info = new EventEmitter<Product>();
+  @Output() selectionChange = new EventEmitter<Product[]>();
 
   onInfo(product: Product) {
     this.info.emit(product);
+  }
+
+  onSelect() {
+    this.selectionChange.emit(this.products.filter(product => product.selected));
   }
 }

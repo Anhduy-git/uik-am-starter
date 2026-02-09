@@ -1,31 +1,66 @@
 <app-page-layout>
   <div class="mx-5">
-    <mat-toolbar class="uik-header-large uik-color-white-bg p-2 mt-5 mb-2 rounded-3">
+    @if(selectedCount() === 0) {
+      <mat-toolbar class="uik-header-large uik-color-white-bg p-2 mt-5 mb-2 rounded-3">
 
-      <mat-form-field appearance="outline" class="uik-filter-input">
-        <mat-icon matPrefix>filter_list</mat-icon>
-        <input matInput [ngModel]="filterValue()" (ngModelChange)="filterValue.set($event)" placeholder="Filter" />
-        <mat-icon matSuffix (click)="resetFilter()"
-                  class="uik-cursor-pointer"
-                  [class.uik-invisible]="!filterValue">close</mat-icon>
-      </mat-form-field>
+        <mat-form-field appearance="outline" class="uik-filter-input">
+          <mat-icon matPrefix>filter_list</mat-icon>
+          <input matInput [ngModel]="filterValue()" (ngModelChange)="filterValue.set($event)" placeholder="Filter" />
+          <mat-icon matSuffix (click)="resetFilter()"
+                    class="uik-cursor-pointer"
+                    [class.uik-invisible]="!filterValue">close</mat-icon>
+        </mat-form-field>
 
 
-      <div class="toolbar-spacer"></div>
+        <div class="toolbar-spacer"></div>
 
-      <div class="d-flex align-items-center gap-2">
-        <span class="uik-h4">{{ products().length }} products</span>
+        <div class="d-flex align-items-center gap-2">
+          <span class="uik-h4">{{ products().length }} products</span>
 
-        <button matIconButton>
-          <mat-icon>grid_view</mat-icon>
-        </button>
+          <button matIconButton>
+            <mat-icon>grid_view</mat-icon>
+          </button>
 
-        <button matIconButton>
-          <mat-icon>view_list</mat-icon>
-        </button>
-      </div>
-    </mat-toolbar>
-    <app-product-list [products]="filteredProducts()" (info)="openMediumDialog($event)"></app-product-list>
+          <button matIconButton>
+            <mat-icon>view_list</mat-icon>
+          </button>
+        </div>
+      </mat-toolbar>
+    }
+    @else {
+      <mat-toolbar
+        class="uik-header-large uik-color-primary-bg p-2 mt-5 mb-2 rounded-3 gap-5">
+        <div class="d-flex align-items-center gap-1">
+          <mat-checkbox
+            [indeterminate]="selectedCount() > 0"
+            [checked]="false"
+            (change)="clearSelection()">
+          </mat-checkbox>
+          <span class="uik-h5">
+          {{ selectedCount() }} selected
+          </span>
+        </div>
+
+        <div class="d-flex align-items-center gap-1">
+          <button mat-raised-button color="primary" (click)="addSelectedProductsToCart()">
+            <mat-icon>add_shopping_cart</mat-icon>
+            Add to cart
+          </button>
+
+          <button mat-button (click)="addFavoriteProducts()">
+            <mat-icon class="uik-color-primary">star</mat-icon>
+            <span class="uik-color-primary">Add to favorite</span>
+          </button>
+        </div>
+      </mat-toolbar>
+    }
+    <app-product-list
+      [products]="filteredProducts()"
+      (info)="openLargeDialog($event)"
+      (selectionChange)="onSelect($event)"
+    >
+
+    </app-product-list>
     <mat-paginator
       class="my-2 rounded-3"
       [length]="total()"
