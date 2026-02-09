@@ -28,4 +28,8 @@ export class ProductCardComponent {
   addToCart(): void {
     this.basketService.add(this.product);
   }
+
+  onFavoriteIconClick(product: Product) {
+    product.isFavorite = !product.isFavorite;
+  }
 }
