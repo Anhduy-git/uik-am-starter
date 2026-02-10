@@ -13,6 +13,7 @@ export class ProductListComponent {
 
   @HostBinding('class') class = 'app-product-list';
   @Input() products: Product[] = [];
+  @Input() favoritesOnly!: boolean;
   @Output() info = new EventEmitter<Product>();
   @Output() selectionChange = new EventEmitter<Product[]>();
 

@@ -19,6 +19,7 @@ import {FormsModule} from '@angular/forms';
 export class ProductCardComponent {
   @HostBinding('class') class = 'app-product-card';
   @Input() product!: Product;
+  @Input() favoritesOnly!: boolean;
 
   @Output() infoClick = new EventEmitter<Product>();
   @Output() selectionChange = new EventEmitter<Product>();

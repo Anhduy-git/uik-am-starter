@@ -3,6 +3,7 @@
   @for (product of products; track product.id) {
     <app-product-card
       [product]="product"
+      [favoritesOnly]="favoritesOnly"
       (infoClick)="onInfo($event)"
       (selectionChange)="onSelect()">
     </app-product-card>

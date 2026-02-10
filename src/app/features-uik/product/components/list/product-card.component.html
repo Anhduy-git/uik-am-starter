@@ -19,14 +19,15 @@
 
     <span class="flex-grow-1"></span>
 
-    <button mat-icon-button (click)="onFavoriteIconClick(product)">
-      <mat-icon
-        class="material-symbols-outlined"
-        [class.uik-color-cat-yellow]="isFavorite(product.id)"
-        [class.filled]="isFavorite(product.id)">
-        star
-      </mat-icon>
-    </button>
+    @if(!favoritesOnly) {
+      <button mat-icon-button (click)="onFavoriteIconClick(product)">
+        <mat-icon
+          [class.uik-color-cat-yellow]="isFavorite(product.id)"
+          [fontSet]="isFavorite(product.id) ? 'material-symbols-filled' : 'material-symbols-outlined'">
+          star
+        </mat-icon>
+      </button>
+    }
 
     <button mat-icon-button (click)="onInfo()">
       <mat-icon>info</mat-icon>

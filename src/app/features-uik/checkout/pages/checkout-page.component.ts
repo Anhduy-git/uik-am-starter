@@ -3,11 +3,15 @@ import {MatButton} from '@angular/material/button';
 import {FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import {MatError, MatFormField, MatHint, MatInput, MatLabel} from '@angular/material/input';
 import {MatCard} from '@angular/material/card';
-import {PaymentSuccessDialogComponent} from '../components/payment-success-dialog.component';
-import {PaymentProgressDialogComponent} from '../components/payment-progress-dialog.component';
-import {MatDialog} from '@angular/material/dialog';
+import {PaymentDialogComponent} from '../components/payment-dialog.component';
+import {MatDialog, MatDialogConfig} from '@angular/material/dialog';
 import {PageLayoutComponent} from '../../../layout/page-layout/page-layout.component';
-import {UikAppContextHandler, UikIntlTelInputComponent, UikValidators} from '@visiativ/uik-am';
+import {
+  UIK_DIALOG_CONFIG_PRESETS,
+  UikAppContextHandler,
+  UikIntlTelInputComponent,
+  UikValidators
+} from '@visiativ/uik-am';
 
 @Component({
   selector: 'app-checkout-page',
@@ -32,6 +36,7 @@ export class CheckoutPageComponent implements OnInit {
   private readonly _fb = inject(FormBuilder);
   private readonly _dialog = inject(MatDialog);
   private readonly _uikAppContextHandler = inject(UikAppContextHandler);
+  private readonly _dialogConfigPresets = inject(UIK_DIALOG_CONFIG_PRESETS);
 
   protected readonly telControl: FormControl;
   protected readonly formGroup: FormGroup;
@@ -68,25 +73,11 @@ export class CheckoutPageComponent implements OnInit {
     });
   }
 
-  submit(): void {
-    if (this.formGroup.invalid) {
-      this.formGroup.markAllAsTouched();
-      return;
-    }
-    const dialogConfig = {
-      disableClose: true,
-      width: '360px',
-      maxWidth: '90vw'
-    };
-
-    const progressRef = this._dialog.open(PaymentProgressDialogComponent, dialogConfig);
-
-    setTimeout(() => {
-      progressRef.close();
-
-      this._dialog.open(PaymentSuccessDialogComponent, dialogConfig
-    );
-
-    }, 3000);
+  openPaymentDialog(configPreset: MatDialogConfig<any>): void {
+    this._dialog.open(PaymentDialogComponent, {
+      ...configPreset,
+    });
   }
+
+  openSmallPaymentDialog = (): void => this.openPaymentDialog(this._dialogConfigPresets.small);
 }

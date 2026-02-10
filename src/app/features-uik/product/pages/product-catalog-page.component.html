@@ -56,6 +56,7 @@
     }
     <app-product-list
       [products]="filteredProducts()"
+      [favoritesOnly]="favoritesOnly()"
       (info)="openLargeDialog($event)"
       (selectionChange)="onSelect($event)"
     >
