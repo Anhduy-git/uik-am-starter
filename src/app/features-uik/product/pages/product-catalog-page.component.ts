@@ -58,14 +58,14 @@ export class ProductCatalogPageComponent implements OnInit {
   private readonly _uikAppContextHandler = inject(UikAppContextHandler);
   private readonly _route = inject(ActivatedRoute);
 
-  protected readonly products = signal<Product[]>([]);
-  protected readonly loading = signal(true);
-  protected readonly total = signal(100);
-  protected readonly pageSize = signal(10);
-  protected readonly pageIndex = signal(0);
-  protected readonly filterValue = signal('');
-  protected readonly favoritesOnly = signal(false);
-  protected readonly selectedProducts = signal<Product[]>([]);
+  readonly products = signal<Product[]>([]);
+  readonly loading = signal(true);
+  readonly total = signal(100);
+  readonly pageSize = signal(10);
+  readonly pageIndex = signal(0);
+  readonly filterValue = signal('');
+  readonly favoritesOnly = signal(false);
+  readonly selectedProducts = signal<Product[]>([]);
 
 
   ngOnInit(): void {

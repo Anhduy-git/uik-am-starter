@@ -20,8 +20,4 @@ export class FavoriteProductService {
     return this._favoriteIds().has(productId);
   }
 
-  get favoriteIds(): Set<string> {
-    return this._favoriteIds();
-  }
-
 }

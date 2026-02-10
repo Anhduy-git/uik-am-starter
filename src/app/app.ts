@@ -16,7 +16,7 @@ import { Subscription } from 'rxjs';
 })
 export class App implements OnInit, OnDestroy {
 
-  private appContextSubscription!: Subscription;
+  private appContextSubscription?: Subscription;
 
   constructor(
     private readonly uikAppContextHandler: UikAppContextHandler,
@@ -42,6 +42,6 @@ export class App implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    this.appContextSubscription.unsubscribe();
+    this.appContextSubscription?.unsubscribe();
   }
 }
